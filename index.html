@@ -66,6 +66,9 @@
       display: flex; align-items: center; justify-content: space-between;
       gap: 16px; min-height: 60px;
     }
+    .top-bar-left {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
     .brand {
       font-family: var(--mono); font-weight: 700; color: var(--text);
       text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px;
@@ -74,12 +77,32 @@
       width: 10px; height: 10px; background: var(--cyan);
       box-shadow: 2px 2px 0 var(--violet); display: inline-block;
     }
+    .nav-group {
+      display: flex; align-items: center; gap: 22px; flex-wrap: wrap;
+    }
     .top nav { display: flex; gap: 22px; flex-wrap: wrap; }
     .top nav a {
       color: var(--soft); font-size: 0.9rem; font-weight: 500;
       text-decoration: none; white-space: nowrap; padding: 4px 0;
     }
     .top nav a:hover { color: var(--cyan); }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex; align-items: center;
+      background: var(--surface); border: 1px solid var(--line-bright);
+      border-radius: 6px; padding: 2px; gap: 2px;
+    }
+    .lang-btn {
+      background: transparent; border: 0; color: var(--soft);
+      font-family: var(--mono); font-size: 0.75rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 4px; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: var(--quantum); color: #050914;
+    }
 
     /* Hero */
     .hero { padding: 60px 0 48px; text-align: center; }
@@ -155,12 +178,8 @@
     }
     .story-panel p { color: var(--soft); font-size: 0.96rem; }
     .story-panel strong { color: var(--text); font-weight: 600; }
-    .story-panel .action-note {
-      margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line);
-      color: var(--cyan); font-size: 0.92rem;
-    }
 
-    /* Project Cards with FULL-WIDTH, perfectly aligned 16:9 Video */
+    /* Project Cards */
     .proj-card {
       background: var(--surface); border: 1px solid var(--line-bright);
       border-radius: 14px; padding: 28px;
@@ -179,7 +198,7 @@
       padding: 3px 10px; border-radius: 4px; white-space: nowrap;
     }
 
-    /* Strict 16:9 responsive video container — NEVER skewed or cut */
+    /* Strict 16:9 responsive video container */
     .video-shell {
       width: 100%;
       background: #050814;
@@ -221,7 +240,7 @@
     }
     .mini-btn:hover { background: rgba(56, 189, 248, 0.18); color: #fff; }
 
-    /* Problem / Task / Solution 3-column row under video on desktop, stacked on mobile */
+    /* Problem / Task / Solution */
     .triad { display: grid; gap: 12px; }
     .triad.row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
     .triad-box {
@@ -321,7 +340,8 @@
     }
     @media (max-width: 600px) {
       .wrap { padding: 0 16px; }
-      .top .wrap { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 16px; }
+      .top .wrap { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 16px; }
+      .nav-group { justify-content: space-between; gap: 10px; }
       .top nav { gap: 14px; font-size: 0.86rem; }
       .hero { padding: 40px 0 36px; }
       .part { padding: 48px 0; }
@@ -339,13 +359,21 @@
 
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="#top"><span class="pixel-sq" aria-hidden="true"></span>Lâm Hiếu</a>
-      <nav aria-label="Điều hướng">
-        <a href="#about">Tầm nhìn</a>
-        <a href="#live-apps">Ứng dụng</a>
-        <a href="#workflows">Quy trình AI</a>
-        <a href="#contact">Liên hệ</a>
-      </nav>
+      <div class="top-bar-left">
+        <a class="brand" href="#top"><span class="pixel-sq" aria-hidden="true"></span>Lâm Hiếu</a>
+      </div>
+      <div class="nav-group">
+        <nav aria-label="Điều hướng" data-i18n-aria="nav.aria">
+          <a href="#about" data-i18n="nav.about">Tầm nhìn</a>
+          <a href="#live-apps" data-i18n="nav.apps">Ứng dụng</a>
+          <a href="#workflows" data-i18n="nav.workflows">Quy trình AI</a>
+          <a href="#contact" data-i18n="nav.contact">Liên hệ</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -353,54 +381,54 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div class="badge-8bit">APPLIED AI &amp; EDUCATION OPERATIONS</div>
-        <h1><span class="me">Lâm Hiếu</span> — xây ứng dụng AI cho vận hành đào tạo và khảo thí</h1>
-        <p class="lead">
-          Khởi đầu từ chuyên ngành Kỹ thuật Tự động hóa (MTA), cùng hơn 5 năm trong giáo dục tiếng Anh, trong đó gần 4 năm tại khảo thí quốc tế Cambridge English (VN274). Tự xây dựng ứng dụng web (với Google AI Studio) và quy trình AI để gỡ các nút thắt dữ liệu hằng ngày.
+        <h1 data-i18n-html="hero.title"><span class="me">Lâm Hiếu</span> — xây ứng dụng AI cho vận hành đào tạo và khảo thí</h1>
+        <p class="lead" data-i18n="hero.lead">
+          Hơn 5 năm làm việc trong giáo dục tiếng Anh, trong đó gần 4 năm vận hành khảo thí quốc tế Cambridge English (VN274). Tự xây dựng ứng dụng web (với Google AI Studio) và quy trình AI để gỡ các nút thắt dữ liệu hằng ngày.
         </p>
         <div class="actions">
-          <a class="btn main" href="#live-apps">Xem 2 dự án &amp; Video demo</a>
-          <a class="btn line" href="https://digital-exam-studio.onrender.com" target="_blank" rel="noopener">Mở demo trực tuyến ↗</a>
+          <a class="btn main" href="#live-apps" data-i18n="hero.ctaProjects">Xem 2 dự án &amp; Video demo</a>
+          <a class="btn line" href="https://digital-exam-studio.onrender.com" target="_blank" rel="noopener" data-i18n="hero.ctaDemo">Mở demo trực tuyến ↗</a>
           <a class="btn line" href="https://github.com/lamcomputing" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-        <p class="for">Portfolio ứng tuyển Chương trình Nhân tài AI Thực Chiến (VinUni)</p>
+        <p class="for" data-i18n="hero.for">Portfolio ứng tuyển Chương trình Nhân tài AI Thực Chiến (VinUni)</p>
       </div>
     </section>
 
-    <section class="facts" aria-label="Số liệu chính">
+    <section class="facts" aria-label="Số liệu chính" data-i18n-aria="metrics.aria">
       <dl class="wrap">
-        <div><dt>học viên tại các trường đối tác được quản lý dữ liệu</dt><dd>2.000+</dd></div>
-        <div><dt>kỳ thi Cambridge vận hành mỗi năm</dt><dd>50+</dd></div>
-        <div><dt>quy trình AI đang dùng trong công việc</dt><dd>4</dd></div>
-        <div><dt>trường đối tác triển khai chương trình</dt><dd>5+</dd></div>
+        <div><dt data-i18n="metrics.students">học viên tại các trường đối tác được quản lý dữ liệu</dt><dd>2.000+</dd></div>
+        <div><dt data-i18n="metrics.exams">kỳ thi Cambridge vận hành mỗi năm</dt><dd>50+</dd></div>
+        <div><dt data-i18n="metrics.workflows">quy trình AI đang dùng trong công việc</dt><dd>4</dd></div>
+        <div><dt data-i18n="metrics.schools">trường đối tác triển khai chương trình</dt><dd>5+</dd></div>
       </dl>
     </section>
 
     <section class="part wash" id="about">
       <div class="wrap">
         <div class="head">
-          <span class="kicker">Tầm nhìn &amp; Nền tảng</span>
-          <h2>Từ Tự động hóa đến Giáo dục</h2>
+          <span class="kicker" data-i18n="about.kicker">Tầm nhìn &amp; Nền tảng</span>
+          <h2 data-i18n="about.title">Từ Tư duy Kỹ thuật đến Vận hành Giáo dục</h2>
         </div>
 
         <div class="about-grid">
           <article class="story-panel">
-            <p>Khởi đầu với giấc mơ làm kỹ sư Tự động hóa tại Học viện Kỹ thuật Quân sự (MTA) còn dang dở, mình bén duyên và gắn bó hơn 5 năm với ngành giáo dục tiếng Anh.</p>
-            <p>Làm việc hằng ngày, mình nhận ra điểm chung thú vị giữa học sinh và AI: <strong>cả hai đều cần được đào tạo bài bản và đủ kiên nhẫn để trưởng thành.</strong> Đam mê công nghệ từ đó quay trở lại. Mình muốn đưa AI vào giải quyết những bài toán vận hành thực tế — để thầy cô bớt gánh nặng giấy tờ lặp lại, còn công nghệ trở thành người bạn đồng hành thiết thực của học trò.</p>
+            <p data-i18n="about.p1">Bắt đầu từ nền tảng học Kỹ thuật Tự động hóa tại Học viện Kỹ thuật Quân sự (MTA) trước khi rẽ hướng sớm sang đi làm, mình gắn bó hơn 5 năm với vận hành giáo dục tiếng Anh và khảo thí quốc tế.</p>
+            <p data-i18n-html="about.p2">Làm việc hằng ngày, mình nhận ra điểm chung thú vị giữa học sinh và AI: <strong>cả hai đều cần được đào tạo bài bản và đủ kiên nhẫn để trưởng thành.</strong> Đam mê công nghệ từ đó quay trở lại. Mình muốn đưa AI vào giải quyết những bài toán vận hành thực tế — để thầy cô bớt gánh nặng giấy tờ lặp lại, còn công nghệ trở thành người bạn đồng hành thiết thực của học trò.</p>
           </article>
 
           <article class="story-panel">
             <div class="triad">
               <div class="triad-box prob">
-                <span class="triad-lbl">Dự án trường học</span>
-                <p>Điều phối chương trình tiếng Anh, lịch giảng dạy và báo cáo tuần tại 5+ trường đối tác.</p>
+                <span class="triad-lbl" data-i18n="about.card1Title">Dự án trường học</span>
+                <p data-i18n="about.card1Text">Điều phối chương trình tiếng Anh, lịch giảng dạy và báo cáo tuần tại 5+ trường đối tác.</p>
               </div>
               <div class="triad-box">
-                <span class="triad-lbl">Khảo thí quốc tế</span>
-                <p>Quản lý dữ liệu thí sinh, lịch thi và hồ sơ phòng thi cho 50+ kỳ thi mỗi năm.</p>
+                <span class="triad-lbl" data-i18n="about.card2Title">Khảo thí quốc tế</span>
+                <p data-i18n="about.card2Text">Quản lý dữ liệu thí sinh, lịch thi và hồ sơ phòng thi cho 50+ kỳ thi mỗi năm.</p>
               </div>
               <div class="triad-box sol">
-                <span class="triad-lbl">Học thuật &amp; Truyền thông</span>
-                <p>Chuẩn hóa tài liệu đào tạo, báo cáo học tập song ngữ và nội dung đa kênh (OEA, NEU, HPMU).</p>
+                <span class="triad-lbl" data-i18n="about.card3Title">Học thuật &amp; Truyền thông</span>
+                <p data-i18n="about.card3Text">Chuẩn hóa tài liệu đào tạo, báo cáo học tập song ngữ và nội dung đa kênh (OEA, NEU, HPMU).</p>
               </div>
             </div>
           </article>
@@ -411,14 +439,14 @@
     <section class="part" id="live-apps">
       <div class="wrap">
         <div class="head">
-          <span class="kicker">Ứng dụng web &amp; video demo</span>
-          <h2>Sản phẩm đã xây dựng</h2>
+          <span class="kicker" data-i18n="apps.kicker">Ứng dụng web &amp; video demo</span>
+          <h2 data-i18n="apps.title">Sản phẩm đã xây dựng</h2>
         </div>
 
         <article class="proj-card">
           <div class="item-top">
             <h3>1. Digital Exam Portal (A2 Practice)</h3>
-            <span class="state">LIVE DEMO</span>
+            <span class="state" data-i18n="apps.p1State">LIVE DEMO</span>
           </div>
 
           <div class="video-shell">
@@ -431,34 +459,34 @@
                 allowfullscreen></iframe>
             </div>
             <div class="video-bar">
-              <span>Video demo: <b>Digital Exam Portal</b></span>
+              <span data-i18n-html="apps.p1Video">Video demo: <b>Digital Exam Portal</b></span>
               <div class="video-bar-actions">
-                <button type="button" class="mini-btn" onclick="openYtPopup('jSBi717dvAY', 'Digital Exam Portal Demo')">⤢ Phóng to Popup</button>
-                <a class="mini-btn" href="https://youtu.be/jSBi717dvAY" target="_blank" rel="noopener">Mở YouTube ↗</a>
+                <button type="button" class="mini-btn" onclick="openYtPopup('jSBi717dvAY', 'Digital Exam Portal Demo')" data-i18n="apps.expandBtn">⤢ Phóng to Popup</button>
+                <a class="mini-btn" href="https://youtu.be/jSBi717dvAY" target="_blank" rel="noopener" data-i18n="apps.ytBtn">Mở YouTube ↗</a>
               </div>
             </div>
           </div>
 
           <div class="triad row-3">
             <div class="triad-box prob">
-              <span class="triad-lbl">Vấn đề</span>
-              <p>Học viên luyện đề A2 trên giấy khó quen giao diện thi máy tính; nhập tay đề từ ảnh/PDF tốn thời gian và dễ sai sót.</p>
+              <span class="triad-lbl" data-i18n="lbl.problem">Vấn đề</span>
+              <p data-i18n="apps.p1Prob">Học viên luyện đề A2 trên giấy khó quen giao diện thi máy tính; nhập tay đề từ ảnh/PDF tốn thời gian và dễ sai sót.</p>
             </div>
             <div class="triad-box">
-              <span class="triad-lbl">Bài toán</span>
-              <p>Đọc cấu trúc câu hỏi từ ảnh/PDF, chuẩn hóa thành dữ liệu bài làm và chấm điểm tự động mà không lộ đáp án phía trình duyệt.</p>
+              <span class="triad-lbl" data-i18n="lbl.task">Bài toán</span>
+              <p data-i18n="apps.p1Task">Đọc cấu trúc câu hỏi từ ảnh/PDF, chuẩn hóa thành dữ liệu bài làm và chấm điểm tự động mà không lộ đáp án phía trình duyệt.</p>
             </div>
             <div class="triad-box sol">
-              <span class="triad-lbl">Giải pháp</span>
-              <p>Web luyện thi mô phỏng giao diện A2, dùng Gemini Vision bóc tách đề ở cổng quản trị và Node.js chấm điểm phía máy chủ.</p>
+              <span class="triad-lbl" data-i18n="lbl.solution">Giải pháp</span>
+              <p data-i18n="apps.p1Sol">Web luyện thi mô phỏng giao diện A2, dùng Gemini Vision bóc tách đề ở cổng quản trị và Node.js chấm điểm phía máy chủ.</p>
             </div>
           </div>
 
           <div class="proj-foot">
             <span class="tech"><b>Stack:</b> React, TypeScript, Node.js, Express, Gemini Vision API, Google AI Studio</span>
             <div class="links">
-              <a href="https://digital-exam-studio.onrender.com" target="_blank" rel="noopener">Mở Demo trực tuyến ↗</a>
-              <a href="https://github.com/lamcomputing/digital-exam-studio" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a>
+              <a href="https://digital-exam-studio.onrender.com" target="_blank" rel="noopener" data-i18n="apps.openDemo">Mở Demo trực tuyến ↗</a>
+              <a href="https://github.com/lamcomputing/digital-exam-studio" target="_blank" rel="noopener" data-i18n="apps.openGithub">Mã nguồn GitHub ↗</a>
             </div>
           </div>
         </article>
@@ -466,7 +494,7 @@
         <article class="proj-card">
           <div class="item-top">
             <h3>2. Candidate Attendance Gallery (ExamGallery)</h3>
-            <span class="state">DỮ LIỆU MẪU</span>
+            <span class="state" data-i18n="apps.p2State">DỮ LIỆU MẪU</span>
           </div>
 
           <div class="video-shell">
@@ -479,34 +507,34 @@
                 allowfullscreen></iframe>
             </div>
             <div class="video-bar">
-              <span>Video demo: <b>ExamGallery (dữ liệu mẫu)</b></span>
+              <span data-i18n-html="apps.p2Video">Video demo: <b>ExamGallery (dữ liệu mẫu)</b></span>
               <div class="video-bar-actions">
-                <button type="button" class="mini-btn" onclick="openYtPopup('_Rf7qrt0kAY', 'ExamGallery Demo')">⤢ Phóng to Popup</button>
-                <a class="mini-btn" href="https://www.youtube.com/watch?v=_Rf7qrt0kAY" target="_blank" rel="noopener">Mở YouTube ↗</a>
+                <button type="button" class="mini-btn" onclick="openYtPopup('_Rf7qrt0kAY', 'ExamGallery Demo')" data-i18n="apps.expandBtn">⤢ Phóng to Popup</button>
+                <a class="mini-btn" href="https://www.youtube.com/watch?v=_Rf7qrt0kAY" target="_blank" rel="noopener" data-i18n="apps.ytBtn">Mở YouTube ↗</a>
               </div>
             </div>
           </div>
 
           <div class="triad row-3">
             <div class="triad-box prob">
-              <span class="triad-lbl">Vấn đề</span>
-              <p>Giám thị cần đối chiếu thí sinh với ảnh tại phòng thi, nhưng ghép ảnh theo từng phòng thủ công dễ nhầm và mất nhiều công sức.</p>
+              <span class="triad-lbl" data-i18n="lbl.problem">Vấn đề</span>
+              <p data-i18n="apps.p2Prob">Giám thị cần đối chiếu thí sinh với ảnh tại phòng thi, nhưng ghép ảnh theo từng phòng thủ công dễ nhầm và mất nhiều công sức.</p>
             </div>
             <div class="triad-box">
-              <span class="triad-lbl">Bài toán</span>
-              <p>Khớp danh sách thí sinh với ảnh trên Drive và dàn trang lưới 4×4 chuẩn để in hoặc xuất PDF theo ca thi.</p>
+              <span class="triad-lbl" data-i18n="lbl.task">Bài toán</span>
+              <p data-i18n="apps.p2Task">Khớp danh sách thí sinh với ảnh trên Drive và dàn trang lưới 4×4 chuẩn để in hoặc xuất PDF theo ca thi.</p>
             </div>
             <div class="triad-box sol">
-              <span class="triad-lbl">Giải pháp</span>
-              <p>Ứng dụng web chạy thẳng trên trình duyệt (file HTML/JS) tự động xếp lưới 4×4 theo ca thi, giúp rút ngắn thời gian chuẩn bị hồ sơ.</p>
+              <span class="triad-lbl" data-i18n="lbl.solution">Giải pháp</span>
+              <p data-i18n="apps.p2Sol">Ứng dụng web chạy thẳng trên trình duyệt (file HTML/JS) tự động xếp lưới 4×4 theo ca thi, giúp rút ngắn thời gian chuẩn bị hồ sơ.</p>
             </div>
           </div>
 
           <div class="proj-foot">
             <span class="tech"><b>Stack:</b> HTML, JavaScript, Google Sheets, Google Drive</span>
             <div class="links">
-              <a href="https://github.com/lamcomputing/exam-gallery" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a>
-              <a href="https://docs.google.com/spreadsheets/d/170FXHM99zkiynYHiIRPAHKshReAQ4jpregyx-tkkw_s/edit?usp=sharing" target="_blank" rel="noopener">Dữ liệu mẫu (Google Sheets) ↗</a>
+              <a href="https://github.com/lamcomputing/exam-gallery" target="_blank" rel="noopener" data-i18n="apps.openGithub">Mã nguồn GitHub ↗</a>
+              <a href="https://docs.google.com/spreadsheets/d/170FXHM99zkiynYHiIRPAHKshReAQ4jpregyx-tkkw_s/edit?usp=sharing" target="_blank" rel="noopener" data-i18n="apps.openSample">Dữ liệu mẫu (Google Sheets) ↗</a>
             </div>
           </div>
         </article>
@@ -516,62 +544,80 @@
     <section class="part wash" id="workflows">
       <div class="wrap">
         <div class="head">
-          <span class="kicker">Quy trình AI &amp; Vận hành</span>
-          <h2>Quy trình AI hỗ trợ trong công việc</h2>
+          <span class="kicker" data-i18n="wf.kicker">Quy trình AI &amp; Vận hành</span>
+          <h2 data-i18n="wf.title">Quy trình AI hỗ trợ trong công việc</h2>
         </div>
 
         <div class="flows">
           <article class="flow-card">
-            <h3>Lịch làm việc và tính giờ CEEP</h3>
-            <ol class="steps"><li>Staffing Plan + Biến động nghỉ</li><li class="ai">Tính giờ &amp; ca</li><li>Lịch tuần</li></ol>
+            <h3 data-i18n="wf.w1Title">Lịch làm việc và tính giờ CEEP</h3>
+            <ol class="steps">
+              <li data-i18n="wf.w1s1">Staffing Plan + Biến động nghỉ</li>
+              <li class="ai" data-i18n="wf.w1s2">Tính giờ &amp; ca</li>
+              <li data-i18n="wf.w1s3">Lịch tuần</li>
+            </ol>
             <div class="wf-img-box" hidden>
               <img src="images/ops-workflow.png" alt="Ảnh lịch làm việc và tính giờ CEEP" onload="this.parentElement.hidden=false" onerror="this.parentElement.remove()">
             </div>
             <div class="triad">
-              <div class="triad-box prob"><span class="triad-lbl">Vấn đề</span><p>Phân công coi thi, hỗ trợ, di chuyển thay đổi liên tục qua báo nghỉ/đổi ca khiến tổng hợp giờ công mất nhiều thời gian.</p></div>
-              <div class="triad-box"><span class="triad-lbl">Bài toán</span><p>Cập nhật biến động nghỉ/đổi ca bám sát bảng phân công gốc và cộng đúng số giờ theo từng vai trò/ca làm việc.</p></div>
-              <div class="triad-box sol"><span class="triad-lbl">Giải pháp</span><p>Kết hợp bảng tính và prompt có cấu trúc để tổng hợp biến động, tính giờ và đề xuất lịch làm việc tuần cho đội khảo thí VN274.</p></div>
+              <div class="triad-box prob"><span class="triad-lbl" data-i18n="lbl.problem">Vấn đề</span><p data-i18n="wf.w1Prob">Phân công coi thi, hỗ trợ, di chuyển thay đổi liên tục qua báo nghỉ/đổi ca khiến tổng hợp giờ công mất nhiều thời gian.</p></div>
+              <div class="triad-box"><span class="triad-lbl" data-i18n="lbl.task">Bài toán</span><p data-i18n="wf.w1Task">Cập nhật biến động nghỉ/đổi ca bám sát bảng phân công gốc và cộng đúng số giờ theo từng vai trò/ca làm việc.</p></div>
+              <div class="triad-box sol"><span class="triad-lbl" data-i18n="lbl.solution">Giải pháp</span><p data-i18n="wf.w1Sol">Kết hợp bảng tính và prompt có cấu trúc để tổng hợp biến động, tính giờ và đề xuất lịch làm việc tuần cho đội khảo thí VN274.</p></div>
             </div>
-            <p class="hitl"><b>Người kiểm tra:</b> Đối chiếu giờ công tổng hợp với bảng phân công gốc và xác nhận nghỉ/đổi ca trước khi gửi.</p>
+            <p class="hitl" data-i18n-html="wf.w1Hitl"><b>Người kiểm tra:</b> Đối chiếu giờ công tổng hợp với bảng phân công gốc và xác nhận nghỉ/đổi ca trước khi gửi.</p>
           </article>
 
           <article class="flow-card">
-            <h3>Viết nội dung bám sát tài liệu nguồn</h3>
-            <ol class="steps"><li>Google Docs</li><li class="ai">Notebook nguồn</li><li class="ai">Prompt ràng buộc</li><li>Bài đa kênh</li></ol>
+            <h3 data-i18n="wf.w2Title">Viết nội dung bám sát tài liệu nguồn</h3>
+            <ol class="steps">
+              <li>Google Docs</li>
+              <li class="ai" data-i18n="wf.w2s2">Notebook nguồn</li>
+              <li class="ai" data-i18n="wf.w2s3">Prompt ràng buộc</li>
+              <li data-i18n="wf.w2s4">Bài đa kênh</li>
+            </ol>
             <div class="wf-img-box" hidden>
               <img src="images/content-pipeline.png" alt="Ảnh quy trình viết nội dung và content plan" onload="this.parentElement.hidden=false" onerror="this.parentElement.remove()">
             </div>
             <div class="triad">
-              <div class="triad-box prob"><span class="triad-lbl">Vấn đề</span><p>Lên ý tưởng và viết bài cho nhiều kênh (OEA, NEU, HPMU) dễ lệch thông tin chương trình hoặc dùng từ ngữ thiếu kiểm chứng.</p></div>
-              <div class="triad-box"><span class="triad-lbl">Bài toán</span><p>Giới hạn nội dung sinh ra chỉ nằm trong tài liệu chuẩn đã duyệt và chia đúng cấu trúc cho từng kênh đăng.</p></div>
-              <div class="triad-box sol"><span class="triad-lbl">Giải pháp</span><p>Nối tài liệu Google Docs vào Notebook, dùng prompt có quy tắc chống bịa thông tin để lên content plan và bản nháp bài viết.</p></div>
+              <div class="triad-box prob"><span class="triad-lbl" data-i18n="lbl.problem">Vấn đề</span><p data-i18n="wf.w2Prob">Lên ý tưởng và viết bài cho nhiều kênh (OEA, NEU, HPMU) dễ lệch thông tin chương trình hoặc dùng từ ngữ thiếu kiểm chứng.</p></div>
+              <div class="triad-box"><span class="triad-lbl" data-i18n="lbl.task">Bài toán</span><p data-i18n="wf.w2Task">Giới hạn nội dung sinh ra chỉ nằm trong tài liệu chuẩn đã duyệt và chia đúng cấu trúc cho từng kênh đăng.</p></div>
+              <div class="triad-box sol"><span class="triad-lbl" data-i18n="lbl.solution">Giải pháp</span><p data-i18n="wf.w2Sol">Nối tài liệu Google Docs vào Notebook, dùng prompt có quy tắc chống bịa thông tin để lên content plan và bản nháp bài viết.</p></div>
             </div>
-            <p class="hitl"><b>Người duyệt:</b> Đối chiếu số liệu, lịch thi với tài liệu nguồn đã duyệt và đọc lại văn phong trước khi đăng.</p>
+            <p class="hitl" data-i18n-html="wf.w2Hitl"><b>Người duyệt:</b> Đối chiếu số liệu, lịch thi với tài liệu nguồn đã duyệt và đọc lại văn phong trước khi đăng.</p>
           </article>
 
           <article class="flow-card">
-            <h3>Dịch nhận xét học viên bằng Gemini + RAG</h3>
-            <ol class="steps"><li>Google Workspace</li><li class="ai">RAG (Tài liệu + Bản dịch mẫu)</li><li class="ai">Gemini dịch</li><li>Báo cáo Việt</li></ol>
+            <h3 data-i18n="wf.w3Title">Dịch nhận xét học viên bằng Gemini + RAG</h3>
+            <ol class="steps">
+              <li>Google Workspace</li>
+              <li class="ai" data-i18n="wf.w3s2">RAG (Tài liệu + Bản dịch mẫu)</li>
+              <li class="ai" data-i18n="wf.w3s3">Gemini dịch</li>
+              <li data-i18n="wf.w3s4">Báo cáo Việt</li>
+            </ol>
             <div class="wf-img-box" hidden>
               <img src="images/translation-workflow.png" alt="Ảnh quy trình dịch nhận xét ứng dụng RAG trên Google Workspace" onload="this.parentElement.hidden=false" onerror="this.parentElement.remove()">
             </div>
             <div class="triad">
-              <div class="triad-box prob"><span class="triad-lbl">Vấn đề</span><p>Dịch hàng loạt nhận xét cuối khóa nếu dịch rời rạc sẽ không đồng nhất thuật ngữ sư phạm và sắc thái nhận xét giữa các lớp.</p></div>
-              <div class="triad-box"><span class="triad-lbl">Bài toán</span><p>Dịch theo lô nhiều nhận xét trong cùng môi trường làm việc nhưng giữ đúng văn phong và cách dùng từ đã chuẩn hóa ở các kỳ trước.</p></div>
-              <div class="triad-box sol"><span class="triad-lbl">Giải pháp</span><p>Vận hành trên <b>Google Workspace</b>, ứng dụng <b>RAG</b> (tải trực tiếp tài liệu gốc và các bản dịch mẫu đã duyệt) để <b>Gemini</b> tham chiếu ngữ cảnh và dịch nhất quán hơn.</p></div>
+              <div class="triad-box prob"><span class="triad-lbl" data-i18n="lbl.problem">Vấn đề</span><p data-i18n="wf.w3Prob">Dịch hàng loạt nhận xét cuối khóa nếu dịch rời rạc sẽ không đồng nhất thuật ngữ sư phạm và sắc thái nhận xét giữa các lớp.</p></div>
+              <div class="triad-box"><span class="triad-lbl" data-i18n="lbl.task">Bài toán</span><p data-i18n="wf.w3Task">Dịch theo lô nhiều nhận xét trong cùng môi trường làm việc nhưng giữ đúng văn phong và cách dùng từ đã chuẩn hóa ở các kỳ trước.</p></div>
+              <div class="triad-box sol"><span class="triad-lbl" data-i18n="lbl.solution">Giải pháp</span><p data-i18n-html="wf.w3Sol">Vận hành trên <b>Google Workspace</b>, ứng dụng <b>RAG</b> (tải trực tiếp tài liệu gốc và các bản dịch mẫu đã duyệt) để <b>Gemini</b> tham chiếu ngữ cảnh và dịch nhất quán hơn.</p></div>
             </div>
-            <p class="hitl"><b>Người rà soát:</b> Đọc lại bản dịch, đối chiếu bảng thuật ngữ chuẩn và tên học viên trước khi đưa vào báo cáo.</p>
+            <p class="hitl" data-i18n-html="wf.w3Hitl"><b>Người rà soát:</b> Đọc lại bản dịch, đối chiếu bảng thuật ngữ chuẩn và tên học viên trước khi đưa vào báo cáo.</p>
           </article>
 
           <article class="flow-card">
-            <h3>Chuyển đề FlexiQuiz &amp; vận hành Power Apps</h3>
-            <ol class="steps"><li>Đề / Lịch gốc</li><li class="ai">Chuẩn hóa cấu trúc</li><li>FlexiQuiz / App</li></ol>
+            <h3 data-i18n="wf.w4Title">Chuyển đề FlexiQuiz &amp; vận hành Power Apps</h3>
+            <ol class="steps">
+              <li data-i18n="wf.w4s1">Đề / Lịch gốc</li>
+              <li class="ai" data-i18n="wf.w4s2">Chuẩn hóa cấu trúc</li>
+              <li>FlexiQuiz / App</li>
+            </ol>
             <div class="triad">
-              <div class="triad-box prob"><span class="triad-lbl">Vấn đề</span><p>Định dạng câu hỏi thi thử khác nhau và báo cáo lịch dạy/tuần phân tán làm tốn thời gian nhập liệu thủ công.</p></div>
-              <div class="triad-box"><span class="triad-lbl">Bài toán</span><p>Đưa dữ liệu thô về đúng cấu trúc để nạp nhanh vào FlexiQuiz và theo dõi lịch giảng dạy, báo cáo tuần tập trung.</p></div>
-              <div class="triad-box sol"><span class="triad-lbl">Giải pháp</span><p>Chuẩn hóa prompt xuất đề theo mẫu import của FlexiQuiz và chuẩn bị dữ liệu lịch dạy, báo cáo tuần để nhập vào Microsoft Power Apps của trường.</p></div>
+              <div class="triad-box prob"><span class="triad-lbl" data-i18n="lbl.problem">Vấn đề</span><p data-i18n="wf.w4Prob">Định dạng câu hỏi thi thử khác nhau và báo cáo lịch dạy/tuần phân tán làm tốn thời gian nhập liệu thủ công.</p></div>
+              <div class="triad-box"><span class="triad-lbl" data-i18n="lbl.task">Bài toán</span><p data-i18n="wf.w4Task">Đưa dữ liệu thô về đúng cấu trúc để nạp nhanh vào FlexiQuiz và theo dõi lịch giảng dạy, báo cáo tuần tập trung.</p></div>
+              <div class="triad-box sol"><span class="triad-lbl" data-i18n="lbl.solution">Giải pháp</span><p data-i18n="wf.w4Sol">Chuẩn hóa prompt xuất đề theo mẫu import của FlexiQuiz và chuẩn bị dữ liệu lịch dạy, báo cáo tuần để nhập vào Microsoft Power Apps của trường.</p></div>
             </div>
-            <p class="hitl"><b>Người kiểm tra:</b> Kiểm tra lại đáp án và lịch lớp trên bản import trước khi đẩy lên FlexiQuiz/Power Apps.</p>
+            <p class="hitl" data-i18n-html="wf.w4Hitl"><b>Người kiểm tra:</b> Kiểm tra lại đáp án và lịch lớp trên bản import trước khi đẩy lên FlexiQuiz/Power Apps.</p>
           </article>
         </div>
       </div>
@@ -579,8 +625,8 @@
 
     <section class="part contact" id="contact">
       <div class="wrap">
-        <h2>Liên hệ</h2>
-        <p>Sẵn sàng trao đổi chi tiết về các công cụ và quy trình đã thực hiện.</p>
+        <h2 data-i18n="contact.title">Liên hệ</h2>
+        <p data-i18n="contact.text">Sẵn sàng trao đổi chi tiết về các công cụ và quy trình đã thực hiện.</p>
         <div class="actions" style="justify-content: flex-start;">
           <a class="btn main" href="mailto:hieulamtrung98@gmail.com">hieulamtrung98@gmail.com</a>
           <a class="btn line" href="https://github.com/lamcomputing" target="_blank" rel="noopener">github.com/lamcomputing</a>
@@ -595,17 +641,282 @@
     <div class="yt-modal-card">
       <div class="yt-modal-head">
         <span id="ytModalTitle">Video Showcase</span>
-        <button type="button" class="yt-close" onclick="closeYtPopup()">✕ Đóng</button>
+        <button type="button" class="yt-close" onclick="closeYtPopup()" data-i18n="modal.close">✕ Đóng</button>
       </div>
       <div class="video-ratio" id="ytModalFrame"></div>
       <div class="yt-modal-foot">
-        <span>Không xem được video? Mở trên YouTube.</span>
-        <a class="mini-btn" id="ytModalDirect" href="#" target="_blank" rel="noopener">Mở trên YouTube ↗</a>
+        <span data-i18n="modal.fallback">Không xem được video? Mở trên YouTube.</span>
+        <a class="mini-btn" id="ytModalDirect" href="#" target="_blank" rel="noopener" data-i18n="modal.openYt">Mở trên YouTube ↗</a>
       </div>
     </div>
   </div>
 
   <script>
+    const I18N = {
+      vi: {
+        meta: {
+          title: "Lâm Hiếu | Applied AI & Operations Systems Portfolio",
+          description: "Portfolio của Lâm Hiếu: ứng dụng web và quy trình AI cho vận hành đào tạo và khảo thí."
+        },
+        nav: {
+          aria: "Điều hướng",
+          about: "Tầm nhìn",
+          apps: "Ứng dụng",
+          workflows: "Quy trình AI",
+          contact: "Liên hệ"
+        },
+        hero: {
+          title: '<span class="me">Lâm Hiếu</span> — xây ứng dụng AI cho vận hành đào tạo và khảo thí',
+          lead: "Hơn 5 năm làm việc trong giáo dục tiếng Anh, trong đó gần 4 năm vận hành khảo thí quốc tế Cambridge English (VN274). Tự xây dựng ứng dụng web (với Google AI Studio) và quy trình AI để gỡ các nút thắt dữ liệu hằng ngày.",
+          ctaProjects: "Xem 2 dự án & Video demo",
+          ctaDemo: "Mở demo trực tuyến ↗",
+          for: "Portfolio ứng tuyển Chương trình Nhân tài AI Thực Chiến (VinUni)"
+        },
+        metrics: {
+          aria: "Số liệu chính",
+          students: "học viên tại các trường đối tác được quản lý dữ liệu",
+          exams: "kỳ thi Cambridge vận hành mỗi năm",
+          workflows: "quy trình AI đang dùng trong công việc",
+          schools: "trường đối tác triển khai chương trình"
+        },
+        about: {
+          kicker: "Tầm nhìn & Nền tảng",
+          title: "Từ Tư duy Kỹ thuật đến Vận hành Giáo dục",
+          p1: "Bắt đầu từ nền tảng học Kỹ thuật Tự động hóa tại Học viện Kỹ thuật Quân sự (MTA) trước khi rẽ hướng sớm sang đi làm, mình gắn bó hơn 5 năm với vận hành giáo dục tiếng Anh và khảo thí quốc tế.",
+          p2: "Làm việc hằng ngày, mình nhận ra điểm chung thú vị giữa học sinh và AI: <strong>cả hai đều cần được đào tạo bài bản và đủ kiên nhẫn để trưởng thành.</strong> Đam mê công nghệ từ đó quay trở lại. Mình muốn đưa AI vào giải quyết những bài toán vận hành thực tế — để thầy cô bớt gánh nặng giấy tờ lặp lại, còn công nghệ trở thành người bạn đồng hành thiết thực của học trò.",
+          card1Title: "Dự án trường học",
+          card1Text: "Điều phối chương trình tiếng Anh, lịch giảng dạy và báo cáo tuần tại 5+ trường đối tác.",
+          card2Title: "Khảo thí quốc tế",
+          card2Text: "Quản lý dữ liệu thí sinh, lịch thi và hồ sơ phòng thi cho 50+ kỳ thi mỗi năm.",
+          card3Title: "Học thuật & Truyền thông",
+          card3Text: "Chuẩn hóa tài liệu đào tạo, báo cáo học tập song ngữ và nội dung đa kênh (OEA, NEU, HPMU)."
+        },
+        lbl: {
+          problem: "Vấn đề",
+          task: "Bài toán",
+          solution: "Giải pháp"
+        },
+        apps: {
+          kicker: "Ứng dụng web & video demo",
+          title: "Sản phẩm đã xây dựng",
+          p1State: "LIVE DEMO",
+          p1Video: "Video demo: <b>Digital Exam Portal</b>",
+          p1Prob: "Học viên luyện đề A2 trên giấy khó quen giao diện thi máy tính; nhập tay đề từ ảnh/PDF tốn thời gian và dễ sai sót.",
+          p1Task: "Đọc cấu trúc câu hỏi từ ảnh/PDF, chuẩn hóa thành dữ liệu bài làm và chấm điểm tự động mà không lộ đáp án phía trình duyệt.",
+          p1Sol: "Web luyện thi mô phỏng giao diện A2, dùng Gemini Vision bóc tách đề ở cổng quản trị và Node.js chấm điểm phía máy chủ.",
+          p2State: "DỮ LIỆU MẪU",
+          p2Video: "Video demo: <b>ExamGallery (dữ liệu mẫu)</b>",
+          p2Prob: "Giám thị cần đối chiếu thí sinh với ảnh tại phòng thi, nhưng ghép ảnh theo từng phòng thủ công dễ nhầm và mất nhiều công sức.",
+          p2Task: "Khớp danh sách thí sinh với ảnh trên Drive và dàn trang lưới 4×4 chuẩn để in hoặc xuất PDF theo ca thi.",
+          p2Sol: "Ứng dụng web chạy thẳng trên trình duyệt (file HTML/JS) tự động xếp lưới 4×4 theo ca thi, giúp rút ngắn thời gian chuẩn bị hồ sơ.",
+          expandBtn: "⤢ Phóng to Popup",
+          ytBtn: "Mở YouTube ↗",
+          openDemo: "Mở Demo trực tuyến ↗",
+          openGithub: "Mã nguồn GitHub ↗",
+          openSample: "Dữ liệu mẫu (Google Sheets) ↗"
+        },
+        wf: {
+          kicker: "Quy trình AI & Vận hành",
+          title: "Quy trình AI hỗ trợ trong công việc",
+          w1Title: "Lịch làm việc và tính giờ CEEP",
+          w1s1: "Staffing Plan + Biến động nghỉ",
+          w1s2: "Tính giờ & ca",
+          w1s3: "Lịch tuần",
+          w1Prob: "Phân công coi thi, hỗ trợ, di chuyển thay đổi liên tục qua báo nghỉ/đổi ca khiến tổng hợp giờ công mất nhiều thời gian.",
+          w1Task: "Cập nhật biến động nghỉ/đổi ca bám sát bảng phân công gốc và cộng đúng số giờ theo từng vai trò/ca làm việc.",
+          w1Sol: "Kết hợp bảng tính và prompt có cấu trúc để tổng hợp biến động, tính giờ và đề xuất lịch làm việc tuần cho đội khảo thí VN274.",
+          w1Hitl: "<b>Người kiểm tra:</b> Đối chiếu giờ công tổng hợp với bảng phân công gốc và xác nhận nghỉ/đổi ca trước khi gửi.",
+          w2Title: "Viết nội dung bám sát tài liệu nguồn",
+          w2s2: "Notebook nguồn",
+          w2s3: "Prompt ràng buộc",
+          w2s4: "Bài đa kênh",
+          w2Prob: "Lên ý tưởng và viết bài cho nhiều kênh (OEA, NEU, HPMU) dễ lệch thông tin chương trình hoặc dùng từ ngữ thiếu kiểm chứng.",
+          w2Task: "Giới hạn nội dung sinh ra chỉ nằm trong tài liệu chuẩn đã duyệt và chia đúng cấu trúc cho từng kênh đăng.",
+          w2Sol: "Nối tài liệu Google Docs vào Notebook, dùng prompt có quy tắc chống bịa thông tin để lên content plan và bản nháp bài viết.",
+          w2Hitl: "<b>Người duyệt:</b> Đối chiếu số liệu, lịch thi với tài liệu nguồn đã duyệt và đọc lại văn phong trước khi đăng.",
+          w3Title: "Dịch nhận xét học viên bằng Gemini + RAG",
+          w3s2: "RAG (Tài liệu + Bản dịch mẫu)",
+          w3s3: "Gemini dịch",
+          w3s4: "Báo cáo Việt",
+          w3Prob: "Dịch hàng loạt nhận xét cuối khóa nếu dịch rời rạc sẽ không đồng nhất thuật ngữ sư phạm và sắc thái nhận xét giữa các lớp.",
+          w3Task: "Dịch theo lô nhiều nhận xét trong cùng môi trường làm việc nhưng giữ đúng văn phong và cách dùng từ đã chuẩn hóa ở các kỳ trước.",
+          w3Sol: "Vận hành trên <b>Google Workspace</b>, ứng dụng <b>RAG</b> (tải trực tiếp tài liệu gốc và các bản dịch mẫu đã duyệt) để <b>Gemini</b> tham chiếu ngữ cảnh và dịch nhất quán hơn.",
+          w3Hitl: "<b>Người rà soát:</b> Đọc lại bản dịch, đối chiếu bảng thuật ngữ chuẩn và tên học viên trước khi đưa vào báo cáo.",
+          w4Title: "Chuyển đề FlexiQuiz & vận hành Power Apps",
+          w4s1: "Đề / Lịch gốc",
+          w4s2: "Chuẩn hóa cấu trúc",
+          w4Prob: "Định dạng câu hỏi thi thử khác nhau và báo cáo lịch dạy/tuần phân tán làm tốn thời gian nhập liệu thủ công.",
+          w4Task: "Đưa dữ liệu thô về đúng cấu trúc để nạp nhanh vào FlexiQuiz và theo dõi lịch giảng dạy, báo cáo tuần tập trung.",
+          w4Sol: "Chuẩn hóa prompt xuất đề theo mẫu import của FlexiQuiz và chuẩn bị dữ liệu lịch dạy, báo cáo tuần để nhập vào Microsoft Power Apps của trường.",
+          w4Hitl: "<b>Người kiểm tra:</b> Kiểm tra lại đáp án và lịch lớp trên bản import trước khi đẩy lên FlexiQuiz/Power Apps."
+        },
+        contact: {
+          title: "Liên hệ",
+          text: "Sẵn sàng trao đổi chi tiết về các công cụ và quy trình đã thực hiện."
+        },
+        modal: {
+          close: "✕ Đóng",
+          fallback: "Không xem được video? Mở trên YouTube.",
+          openYt: "Mở trên YouTube ↗"
+        }
+      },
+      en: {
+        meta: {
+          title: "Lam Hieu | Applied AI & Operations Systems Portfolio",
+          description: "Lam Hieu's portfolio: web applications and applied AI workflows for education and international exam operations."
+        },
+        nav: {
+          aria: "Navigation",
+          about: "Vision",
+          apps: "Applications",
+          workflows: "AI Workflows",
+          contact: "Contact"
+        },
+        hero: {
+          title: '<span class="me">Lam Hieu</span> — building applied AI tools for education &amp; exam operations',
+          lead: "5+ years in English education operations, including nearly 4 years managing Cambridge English international exams (VN274). Building web apps (with Google AI Studio) and AI workflows to eliminate daily data bottlenecks.",
+          ctaProjects: "View 2 Projects & Video Demos",
+          ctaDemo: "Open Live Demo ↗",
+          for: "Application Portfolio for the Applied AI Talent Program (VinUni)"
+        },
+        metrics: {
+          aria: "Key metrics",
+          students: "partner-school students managed in data systems",
+          exams: "Cambridge exam sessions operated annually",
+          workflows: "AI workflows active in daily operations",
+          schools: "partner schools running English programs"
+        },
+        about: {
+          kicker: "Vision & Background",
+          title: "From Engineering Roots to Education Operations",
+          p1: "Starting with coursework in Automation Engineering at Military Technical Academy (MTA) before transitioning early into the workforce, I have spent 5+ years in English education and international exam operations.",
+          p2: "Working hands-on every day, I noticed a compelling parallel between students and AI: <strong>both require structured training and patience to grow.</strong> That insight reignited my passion for technology. I aim to apply AI to real operational bottlenecks—freeing teachers from repetitive paperwork while turning technology into a practical companion for learners.",
+          card1Title: "School Partnerships",
+          card1Text: "Coordinating English curricula, teaching timetables, and weekly reports across 5+ partner schools.",
+          card2Title: "International Exams",
+          card2Text: "Managing candidate records, schedules, and exam room logistics for 50+ Cambridge sessions annually.",
+          card3Title: "Academics & Communications",
+          card3Text: "Standardizing training materials, bilingual progress reports, and multi-channel content (OEA, NEU, HPMU)."
+        },
+        lbl: {
+          problem: "Problem",
+          task: "Challenge",
+          solution: "Solution"
+        },
+        apps: {
+          kicker: "Web Apps & Video Demos",
+          title: "Shipped Products",
+          p1State: "LIVE DEMO",
+          p1Video: "Video demo: <b>Digital Exam Portal</b>",
+          p1Prob: "Students practicing A2 exams on paper struggle to adapt to computer-based testing; manual digitization from images/PDFs is slow and error-prone.",
+          p1Task: "Parse question structures from images/PDFs into standardized exam data and auto-grade securely without exposing answer keys on the client.",
+          p1Sol: "A computer-based A2 practice portal using Gemini Vision in the admin panel for exam extraction and Node.js for server-side grading.",
+          p2State: "SAMPLE DATA",
+          p2Video: "Video demo: <b>ExamGallery (sample data)</b>",
+          p2Prob: "Invigilators must verify candidate identities against photos in exam rooms, but manually assembling room-by-room photo sheets is tedious and error-prone.",
+          p2Task: "Match candidate rosters with Google Drive photos and generate clean 4×4 printable/PDF grids grouped by exam session.",
+          p2Sol: "A zero-install browser tool (HTML/JS) that automatically builds 4×4 photo grids per session, cutting exam-prep time significantly.",
+          expandBtn: "⤢ Expand Popup",
+          ytBtn: "Open YouTube ↗",
+          openDemo: "Open Live Demo ↗",
+          openGithub: "GitHub Source ↗",
+          openSample: "Sample Data (Google Sheets) ↗"
+        },
+        wf: {
+          kicker: "AI & Operations Workflows",
+          title: "AI Workflows in Daily Operations",
+          w1Title: "CEEP Weekly Scheduling & Hours Tracking",
+          w1s1: "Staffing Plan + Leave Changes",
+          w1s2: "Hours & Shift Calc",
+          w1s3: "Weekly Schedule",
+          w1Prob: "Invigilation, support, and transport assignments shift frequently due to leave requests and swaps, making manual hour reconciliation time-consuming.",
+          w1Task: "Track leave/swap updates against the master staffing plan and accurately sum working hours by role and shift.",
+          w1Sol: "Combined spreadsheets with structured prompts to reconcile schedule changes, compute hours, and draft weekly schedules for the VN274 exam team.",
+          w1Hitl: "<b>Human-in-the-loop:</b> Cross-check calculated hours against the original staffing plan and confirm leave/swaps before distribution.",
+          w2Title: "Source-Grounded Multi-Channel Content",
+          w2s2: "Source Notebook",
+          w2s3: "Constrained Prompt",
+          w2s4: "Multi-Channel Posts",
+          w2Prob: "Drafting posts across multiple channels (OEA, NEU, HPMU) risks drifting from official program details or introducing unverified claims.",
+          w2Task: "Restrict generated content strictly to approved source documents while adapting structure for each target channel.",
+          w2Sol: "Connected approved Google Docs into a source Notebook with anti-hallucination prompt rules to generate content plans and drafts.",
+          w2Hitl: "<b>Human review:</b> Verify figures and exam dates against approved source docs and polish tone before publishing.",
+          w3Title: "Batch Report Translation with Gemini + RAG",
+          w3s2: "RAG (Docs + Approved Samples)",
+          w3s3: "Gemini Translation",
+          w3s4: "Vietnamese Reports",
+          w3Prob: "Translating end-of-term student comments individually leads to inconsistent pedagogical terminology and tone across classes.",
+          w3Task: "Batch-translate student feedback within one workspace while preserving standardized phrasing from previous terms.",
+          w3Sol: "Built inside <b>Google Workspace</b> using <b>RAG</b> (loading source files and approved past translations) so <b>Gemini</b> references context for consistent output.",
+          w3Hitl: "<b>Human QA:</b> Proofread translations against the standard glossary and verify student names before finalizing reports.",
+          w4Title: "FlexiQuiz Formatting & Power Apps Ops",
+          w4s1: "Raw Exams / Schedules",
+          w4s2: "Schema Normalization",
+          w4Prob: "Inconsistent mock-exam formats and fragmented weekly teaching logs require heavy manual re-entry.",
+          w4Task: "Normalize raw inputs into import-ready schemas for FlexiQuiz and centralized teaching/reporting trackers.",
+          w4Sol: "Standardized prompts to format questions for FlexiQuiz import and prepared structured weekly timetable/report data for partner schools' Microsoft Power Apps.",
+          w4Hitl: "<b>Human verification:</b> Audit answer keys and class schedules on the import sheet before uploading to FlexiQuiz/Power Apps."
+        },
+        contact: {
+          title: "Contact",
+          text: "Happy to walk through the tools, architecture, and operational workflows in detail."
+        },
+        modal: {
+          close: "✕ Close",
+          fallback: "Can't play the video? Watch on YouTube.",
+          openYt: "Open on YouTube ↗"
+        }
+      }
+    };
+
+    function getValue(obj, path) {
+      return path.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : null), obj);
+    }
+
+    function applyLang(lang) {
+      const dict = I18N[lang] || I18N.vi;
+      document.documentElement.lang = lang;
+      document.title = dict.meta.title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', dict.meta.description);
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const val = getValue(dict, el.getAttribute('data-i18n'));
+        if (val !== null) el.textContent = val;
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const val = getValue(dict, el.getAttribute('data-i18n-html'));
+        if (val !== null) el.innerHTML = val;
+      });
+
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        const val = getValue(dict, el.getAttribute('data-i18n-aria'));
+        if (val !== null) el.setAttribute('aria-label', val);
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      try { localStorage.setItem('portfolio_lang', lang); } catch (e) {}
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+    });
+
+    (function initLang() {
+      let saved = 'vi';
+      try {
+        const stored = localStorage.getItem('portfolio_lang');
+        if (stored === 'vi' || stored === 'en') saved = stored;
+      } catch (e) {}
+      applyLang(saved);
+    })();
+
     function openYtPopup(ytId, title) {
       var modal = document.getElementById('ytModal');
       var frame = document.getElementById('ytModalFrame');
@@ -617,12 +928,14 @@
       frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + ytId + '?autoplay=1&rel=0&playsinline=1" title="' + (title || 'Video') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
       modal.classList.add('open');
     }
+
     function closeYtPopup() {
       var modal = document.getElementById('ytModal');
       var frame = document.getElementById('ytModalFrame');
       if (frame) frame.innerHTML = '';
       if (modal) modal.classList.remove('open');
     }
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeYtPopup();
     });
